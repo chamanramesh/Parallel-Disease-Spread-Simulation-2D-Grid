@@ -1,0 +1,13 @@
+mode;threads;time_s
+strong;1;279.39
+strong;2;148.22
+strong;4;81.26
+strong;8;43.78
+strong;16;28.02
+strong;32;17.54
+weak;1;7.64
+weak;2;8.02
+weak;4;8.59
+weak;8;10.43
+weak;16;11.69
+weak;32;16.77

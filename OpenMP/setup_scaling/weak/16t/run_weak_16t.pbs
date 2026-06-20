@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N SIR_weak_16t
+#PBS -o weak_16t.out
+#PBS -e weak_16t.err
+#PBS -m abe
+#PBS -q entry_teachingq
+
+#PBS -l select=1:ncpus=16:mem=180GB:mpiprocs=16
+#PBS -l walltime=03:00:00
+
+module load 2024 openmpi/gcc/11.4.0/4.1.6 python/gcc/11.4.0/3.11.7
+source /home/cr91xuqe/HPC_PVL/Code/HPCPVLEnv/bin/activate
+
+cd $PBS_O_WORKDIR
+cd /home/cr91xuqe/HPC_PVL/Code/CPPOMP/setup_scaling/weak/16t
+
+export OMP_NUM_THREADS=16
+
+# Use THIS folder for all outputs:
+OUTDIR="$PBS_O_WORKDIR"
+
+# Time file in the same folder
+/usr/bin/time -f "%e" -o time_weak_16t.txt \
+  /home/cr91xuqe/HPC_PVL/Code/CPPOMP/SIR_OMP \
+    16000 5 0.2 0.3 10 5 --no-output

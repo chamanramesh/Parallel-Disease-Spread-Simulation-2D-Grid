@@ -1,0 +1,13 @@
+mode,ranks,time_s
+strong,1,328.79
+strong,2,170.33
+strong,4,96.06
+strong,8,50.26
+strong,16,30.36
+strong,32,16.93
+weak,1,15.58
+weak,2,16.26
+weak,4,17.09
+weak,8,18.81
+weak,16,20.52
+weak,32,21.51

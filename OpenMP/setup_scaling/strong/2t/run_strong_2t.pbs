@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N SIR_strong_2t
+#PBS -o strong_2t.out
+#PBS -e strong_2t.err
+#PBS -m abe
+#PBS -q entry_teachingq
+
+#PBS -l select=1:ncpus=2:mem=180GB:mpiprocs=2
+#PBS -l walltime=03:00:00
+
+module load 2024 openmpi/gcc/11.4.0/4.1.6 python/gcc/11.4.0/3.11.7
+source /home/cr91xuqe/HPC_PVL/Code/HPCPVLEnv/bin/activate
+
+cd $PBS_O_WORKDIR
+cd /home/cr91xuqe/HPC_PVL/Code/CPPOMP/setup_scaling/strong/2t
+
+export OMP_NUM_THREADS=2
+
+# Use THIS folder for all outputs:
+OUTDIR="$PBS_O_WORKDIR"
+
+# Time file in the same folder
+/usr/bin/time -f "%e" -o time_strong_2t.txt \
+  /home/cr91xuqe/HPC_PVL/Code/CPPOMP/SIR_OMP \
+    25000 5 0.2 0.3 10 5 --no-output

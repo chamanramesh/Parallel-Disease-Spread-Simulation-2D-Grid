@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#PBS -N MPI_SIR_weak_1r
+#PBS -o weak_1r.out
+#PBS -e weak_1r.err
+#PBS -m abe
+#PBS -q entry_teachingq
+#PBS -l select=1:ncpus=1:mem=180GB:mpiprocs=1
+#PBS -l walltime=03:00:00
+
+cd $PBS_O_WORKDIR
+
+# load modules if needed, e.g.
+module load 2024 openmpi/gcc/11.4.0/4.1.6 python/gcc/11.4.0/3.11.7
+source /home/cr91xuqe/HPC_PVL/Code/HPCPVLEnv/bin/activate
+
+export OMP_NUM_THREADS=1  # pure MPI
+
+# run the simulation, time to file
+OUTPREFIX="time_weak_1r.txt"
+/usr/bin/time -f "%e" -o "$OUTPREFIX"   mpirun -np 1 python3 /home/cr91xuqe/HPC_PVL/Code/MPI/67771_HPC_Project_SS2023_updated.py     --Nx 1000 --Ny 1000     -p 0.2 -q 0.3     --t-immune 10     -t 5 -i 5     --output-dir "output_weak_1r"     --no-save
+
